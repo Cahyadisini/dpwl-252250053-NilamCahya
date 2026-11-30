@@ -37,7 +37,7 @@ WHERE tp.kode_sewa = s.kode_sewa
 FROM t_sewa s
 INNER JOIN t_penyewa p
 ON p.user_plg = s.user_plg
-WHERE s.status_sewa = 'disetujui','lunas','aktif'
+WHERE s.status_sewa = 'disetujui'
 AND EXISTS (
 SELECT 1
 FROM t_bayar b
@@ -222,7 +222,8 @@ status_sewa,
 user_plg
 FROM t_sewa
 WHERE kode_sewa = ?
-FOR UPDATE");
+FOR UPDATE"
+);
 if (!$stmtSewa) {
 throw new RuntimeException(
 'Pemeriksaan transaksi gagal disiapkan.'
@@ -280,7 +281,8 @@ throw new DomainException(
 'Transaksi harus memiliki tepat satu pembayaran DP.'
 );
 }
-if ($daftarDp[0]['sttus_byr'] !== 'valid') {throw new DomainException(
+if ($daftarDp[0]['sttus_byr'] !== 'valid') {
+  throw new DomainException(
 'Pembayaran DP belum diverifikasi valid.'
 );
 }
@@ -339,7 +341,7 @@ $stmtJumlah->close();
 throw new RuntimeException(
 'Pemeriksaan kendaraan transaksi gagal dijalankan.'
 );
-}
+  }
 $hasilJumlah = $stmtJumlah->get_result()->fetch_assoc();
 $stmtJumlah->close();
 if ((int) ($hasilJumlah['jumlah'] ?? 0) < 1) {
