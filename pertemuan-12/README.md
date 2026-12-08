@@ -100,3 +100,75 @@ Menambahkan menu **Pengembalian Kendaraan** pada sidebar admin dengan tautan men
 - [x] Tautan menu Pengembalian Kendaraan telah diperiksa.
 - [ ] Pengujian navigasi melalui browser setelah View selesai diimplementasikan.
 **Catatan:** Pengujian navigasi dan integrasi melalui aplikasi dilakukan pada tahap F.7.
+
+### F.3. Menampilkan Informasi Transaksi dan Seluruh Kendaraan
+View detail menampilkan informasi transaksi, identitas penyewa, periode sewa, tanggal dan waktu
+pengambilan, serta status transaksi. Informasi tersebut diterima melalui variabel `$detail` dari
+Controller.
+Seluruh kendaraan yang terkait dengan transaksi ditampilkan melalui `$daftarKendaraan`. Informasi
+yang disajikan meliputi nomor polisi, nama kendaraan, tarif snapshot per hari, lama sewa, dan status
+kendaraan.
+Pengembalian dicatat untuk seluruh kendaraan dalam satu transaksi. Oleh karena itu, admin perlu
+memeriksa seluruh kendaraan sebelum menentukan kondisi pengembalian.
+### F.4. Menampilkan Informasi Pembayaran Pelunasan
+View detail menampilkan kode pembayaran, tanggal pembayaran, nominal pelunasan, metode pembayaran,
+dan status pembayaran. Informasi tersebut diterima melalui variabel `$detail` dari Controller.
+Kode pembayaran pelunasan dikirim melalui input tersembunyi `kode_bayar` pada formulir pengembalian.
+Model tetap melakukan validasi untuk memastikan pembayaran berstatus valid, merupakan pembayaran
+milik transaksi yang diproses, dan belum pernah digunakan untuk pencatatan pengembalian.
+### F.5. Menampilkan Formulir dan Persyaratan Pengembalian
+View detail menyediakan formulir untuk mencatat kondisi pengembalian kendaraan. Formulir ditampilkan
+apabila transaksi berstatus `lunas`, kode pembayaran pelunasan tersedia, dan daftar kendaraan tidak
+kosong.
+Formulir menyediakan pilihan kondisi `normal`, `terlambat`, dan `rusak`, serta kolom keterangan yang
+wajib diisi dengan batas maksimal 255 karakter. Data dikirim menggunakan metode HTTP POST ke route
+proses pengembalian berdasarkan kode transaksi.
+Atribut `required` dan `maxlength` digunakan untuk membantu validasi masukan pada sisi peramban.
+Validasi akhir persyaratan pengembalian tetap dilakukan oleh Model
+### F.6. Menampilkan Kondisi Kendaraan dan Keterangan Pengembalian
+Formulir pengembalian menyediakan tiga pilihan kondisi, yaitu `normal`, `terlambat`, dan `rusak`.
+- Kondisi `normal` mengubah status transaksi menjadi `selesai` dan seluruh kendaraan menjadi
+`tersedia`.
+- Kondisi `terlambat` mempertahankan status transaksi `lunas` sampai denda diterbitkan dan dibayar
+pada P13, sedangkan seluruh kendaraan menjadi `tersedia`.
+- Kondisi `rusak` mengubah status transaksi menjadi `selesai` dan seluruh kendaraan dalam transaksi
+menjadi `tidaktersedia`.
+Admin wajib mengisi keterangan kondisi pengembalian dengan panjang maksimal 255 karakter. Jika salah
+satu kendaraan dinyatakan rusak, seluruh kendaraan dalam transaksi sementara menjadi tidak tersedia.
+Admin dapat menyesuaikan status kendaraan yang tidak bermasalah melalui Manajemen Kendaraan.
+### F.7. Pengujian Integrasi View, Controller, dan Model
+
+Pengujian dilakukan melalui aplikasi menggunakan akun admin. Pemeriksaan basis data dilakukan melalui phpMyAdmin dengan mencocokkan data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`.
+
+#### Hasil Pengujian
+
+| No. | Skenario | Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Menampilkan daftar transaksi siap dikembalikan | Daftar transaksi berhasil ditampilkan | Berhasil |
+| 2 | Menampilkan detail transaksi dan seluruh kendaraan | Detail transaksi dan kendaraan berhasil ditampilkan | Berhasil |
+| 3 | Pengembalian normal | Status transaksi menjadi selesai dan kendaraan tersedia | Berhasil |
+| 4 | Pengembalian terlambat | Status transaksi tetap lunas dan kendaraan tersedia | Berhasil |
+| 5 | Pengembalian rusak | Status transaksi menjadi selesai dan kendaraan tidak tersedia | Berhasil |
+| 6 | Transaksi belum lunas | Belum diuji | Belum diuji |
+| 7 | Pembayaran pelunasan tidak valid atau bukan milik transaksi | Belum diuji | Belum diuji |
+| 8 | Pembayaran pelunasan sudah digunakan | Belum diuji | Belum diuji |
+| 9 | Transaksi tanpa kendaraan | Belum diuji | Belum diuji |
+| 10 | Keterangan kosong | Belum diuji | Belum diuji |
+| 11 | Keterangan melebihi 255 karakter | Belum diuji | Belum diuji |
+| 12 | Kegagalan penyimpanan dan rollback | Belum diuji | Belum diuji |
+
+#### Pemeriksaan Basis Data
+
+Pemeriksaan dilakukan terhadap:
+
+- `t_kembali`: memastikan pencatatan pengembalian berhasil disimpan.
+- `t_sewa`: memastikan status transaksi berubah sesuai kondisi pengembalian.
+- `t_mobil`: memastikan status seluruh kendaraan berubah sesuai kondisi pengembalian.
+
+#### Catatan Pengujian dan Debugging
+
+Pengujian integrasi telah dilakukan pada skenario 1 sampai 5. Skenario 6 sampai 12 belum dilakukan pengujian lebih lanjut.
+
+#### Kesimpulan Pengujian
+
+Berdasarkan pengujian yang telah dilakukan, skenario 1 sampai 5 berhasil dijalankan sesuai ketentuan. Sementara itu, skenario 6 sampai 12 masih belum diuji sehingga belum dapat disimpulkan hasilnya.
