@@ -75,8 +75,8 @@ status transaksi dan kendaraan. |
 `rollback()`) untuk menjaga konsistensi perubahan data.
 ### Status Implementasi dan Pemeriksaan
 - [x] Model Pengembalian telah diimplementasikan.
-- [x] Pemeriksaan sintaks PHP telah dilakukan.
-- [ ] Pengujian fungsional seluruh skenario pengembalian.
-- [ ] Pemeriksaan konsistensi data pada tabel `t_kembali`, `t_sewa`, dan `t_mobil`.
-**Catatan:** Pengujian fungsional dan pemeriksaan konsistensi data secara menyeluruh dilakukan pada
-tahap F.7 setelah seluruh komponen aplikasi terintegrasi.
+- [x] Kesesuaian method Model dengan Controller telah diperiksa.
+- [ ] Pemeriksaan sintaks PHP telah dilakukan.
+- [ ] Pengujian fungsional melalui peramban setelah Route dan View selesai diintegrasikan.
+
+Catatan: Tanda centang disesuaikan dengan hasil pemeriksaan aktual. Pengujian fungsional melalui peramban dilaksanakan setelah Route dan View selesai diintegrasikan.
