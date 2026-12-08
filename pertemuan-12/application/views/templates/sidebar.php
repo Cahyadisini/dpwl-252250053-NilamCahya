@@ -17,8 +17,7 @@
                         ENT_QUOTES, 
                         'UTF-8' 
                       ) ?></strong> 
-            </p> 
- 
+            </p>
             <!-- Status --> 
             <a href="#"><i class="fa fa-circle text-success"></i> Online</a> 
           </div> 
@@ -74,6 +73,11 @@ search"></i>
 <li>
 <a href="<?= htmlspecialchars(site_url('admin/serah-terima'), ENT_QUOTES, 'UTF-8') ?>">
 <i class="fa fa-key"></i> <span>Serah Terima</span>
+</a>
+</li>
+<li>
+<a href="<?= htmlspecialchars(site_url('admin/pengembalian'), ENT_QUOTES, 'UTF-8') ?>">
+<i class="fa fa-undo"></i> <span>Pengembalian Kendaraan</span>
 </a>
 </li>
         </ul> 
