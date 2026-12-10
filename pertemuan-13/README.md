@@ -141,3 +141,41 @@ Route denda diarahkan ke `Denda_controller`, sedangkan route riwayat transaksi d
 - Seluruh route P13 mengarah ke Controller dan method yang sesuai.
 - Tidak terdapat duplikasi pemetaan URL.
 - Pengujian akses URL dilakukan setelah integrasi Controller dan View selesai.
+### E.2. Mengintegrasikan Menu Denda pada Sidebar Admin
+Berkas `application/views/templates/sidebar.php` dimodifikasi dengan menambahkan menu **Denda
+Keterlambatan** pada navigasi admin.
+Menu ditempatkan setelah menu **Pengembalian Kendaraan** dan diarahkan ke URL `admin/denda` melalui
+fungsi `site_url()`.
+Ikon `fa-money` digunakan untuk menandai menu denda. Fungsi `htmlspecialchars()` diterapkan pada URL
+untuk mengamankan nilai atribut HTML.
+**Verifikasi:**
+- Menu Denda Keterlambatan tampil pada sidebar admin.
+- Menu mengarah ke halaman `admin/denda`.
+- Menu-menu dari pertemuan sebelumnya tetap tersedia.
+- Tampilan dan navigasi sidebar tidak mengalami perubahan yang tidak diperlukan.
+### E.3. Mengintegrasikan Navigasi Riwayat pada Navbar Penyewa
+Berkas `application/views/templates/navbar.php` dimodifikasi dengan menambahkan menu **Riwayat**
+pada navigasi penyewa.
+Menu diarahkan ke URL `penyewa/riwayat-transaksi` melalui fungsi `site_url()`. Fungsi `e()`
+diterapkan untuk mengamankan URL sebagai atribut HTML.
+**Verifikasi:**
+- Menu Riwayat tersedia pada navbar penyewa.
+- Menu mengarah ke halaman `penyewa/riwayat-transaksi`.
+- Menu hanya ditambahkan pada navigasi penyewa.
+- Menu navigasi dari pertemuan sebelumnya tetap dipertahankan.
+- Pengujian akses dan tampilan halaman dilakukan setelah integrasi View selesai.
+### F.1. Membuat View Daftar Denda (`denda.php`)
+Berkas `application/views/admin/denda.php` dibuat sebagai halaman administrasi untuk menampilkan
+pengembalian terlambat yang belum didenda dan pengembalian terlambat yang dendanya sudah tercatat.
+Halaman menampilkan informasi transaksi, penyewa, waktu pengembalian, pembayaran, jumlah kendaraan,
+dan informasi denda. Admin dapat membuka halaman detail untuk memproses denda atau membuka bukti
+denda untuk dicetak.
+View menerima data dari Controller melalui variabel `$daftarDenda`, `$daftarDendaTercatat`, dan
+`$flash`. Proses pengambilan data tetap menjadi tanggung jawab Model, sedangkan View bertugas
+menyajikan data.
+**Verifikasi:**
+- Halaman daftar denda menggunakan template AdminLTE.
+- Daftar pengembalian terlambat dan daftar denda tercatat ditampilkan secara terpisah.
+- Kondisi daftar kosong ditangani.
+- Tautan Detail / Proses dan Cetak Bukti Denda mengarah ke route yang sesuai.
+- Keluaran data diamankan sebelum ditampilkan ke HTML.
