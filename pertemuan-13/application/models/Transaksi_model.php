@@ -1350,6 +1350,4 @@ $transaksi[$kode]['denda'][] = $baris;
 $stmt->close();
 return array_values($transaksi);
 }
-
-
 }
