@@ -126,3 +126,43 @@ Aspek pemeriksaan meliputi:
 3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
 4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
 5. Route dan menu administrasi P1–P13 tetap dipertahankan.
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi.
+Pada tahap ini, pesan View tidak ditemukan dapat diterima apabila menunjukkan bahwa Controller telah
+mencapai proses pemanggilan View laporan. Kondisi tersebut belum menunjukkan bahwa halaman laporan
+berhasil ditampilkan. Pengujian tampilan dilanjutkan setelah View dibuat pada tahap F.
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+|---|---|---|---|
+| 1 | Pemetaan route laporan | Route `admin/laporan/sewa` sudah disiapkan untuk menuju method `sewa()`. | Sesuai |
+| 2 | Pemanggilan method `sewa()` | Method `sewa()` dipanggil melalui route laporan. | Sesuai |
+| 3 | Tautan menu Laporan | Menu Laporan dan submenu Laporan Sewa sudah ditambahkan pada sidebar admin. | Sesuai |
+| 4 | Tautan menu Dasbor Analitik | Menu Dasbor Analitik sudah diarahkan ke halaman `admin`. | Sesuai |
+| 5 | Keberlanjutan route dan menu P1–P13 | Menu dan route dari pertemuan sebelumnya tetap dipertahankan. | Sesuai |
+| 6 | Pengendalian akses admin | Akses halaman admin tetap menggunakan `require_admin_login()`. | Sesuai |
+
+**Catatan temuan dan perbaikan:**
+- Menu Dasbor Analitik dan Laporan ditambahkan ke sidebar admin.
+- Susunan sidebar dirapikan agar tidak ada menu yang ditampilkan dua kali.
+- Halaman laporan belum dapat ditampilkan sebelum file View laporan dibuat pada tahap F.
+
+**Status Pemeriksaan E.3:** Sesuai
+### F.1. Pengembangan View Dasbor Admin
+
+View dasbor admin dikembangkan pada `application/views/admin/index.php`.
+
+Hasil implementasi meliputi:
+1. Enam indikator utama dasbor.
+2. Filter periode berdasarkan tanggal mulai dan tanggal selesai.
+3. Informasi periode yang dipilih.
+4. Satu grafik Doughnut berdasarkan status transaksi.
+5. Keterangan status dan jumlah transaksi.
+6. Integrasi Chart.js menggunakan aset lokal AdminLTE 2.4.18.
+7. Penanganan kondisi data kosong.
+
+**Catatan temuan dan perbaikan:**
+- Menghapus kode tampilan lama yang masih tertinggal agar tidak terjadi duplikasi halaman.
+- Menyesuaikan tampilan dasbor dengan template AdminLTE yang sudah digunakan pada aplikasi.
+- Menambahkan penanganan data kosong agar dasbor tetap dapat ditampilkan meskipun belum ada transaksi pada periode yang dipilih.
+- Memastikan grafik mengambil data status transaksi dari controller.
+
+**Status Implementasi:** Selesai
