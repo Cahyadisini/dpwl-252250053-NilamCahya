@@ -67,3 +67,8 @@ Model ini memiliki beberapa method, yaitu:
 - `getLaporanTransaksi()` untuk mengambil data laporan transaksi, jumlah kendaraan yang disewa, total pembayaran valid, dan total denda.
 
 Selain itu, terdapat method `ambilSatuBaris()` dan `ambilSemuaBaris()` yang digunakan untuk menjalankan query ke database dan mengambil hasil datanya dalam bentuk array.
+Pengolahan data menggunakan subquery dan fungsi agregasi. Pada laporan transaksi, agregasi
+kendaraan, pembayaran, dan denda dilakukan secara terpisah agar relasi one-to-many tidak
+menggandakan nilai agregat per transaksi.
+Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl_mulai`. Periode
+pembayaran mengikuti `t_bayar.tgl_wkt_byr` dengan status pembayaran `valid`.
