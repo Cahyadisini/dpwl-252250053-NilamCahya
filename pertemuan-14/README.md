@@ -117,3 +117,12 @@ Perubahan meliputi:
 - Menampilkan penanda aktif pada menu sesuai route yang sedang dibuka.
 - Mempertahankan menu administrasi yang telah tersedia pada P1–P13.
 Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`.
+### E.3. Pemeriksaan Route dan Navigasi
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan
+navigasi P14 telah terintegrasi dengan struktur menu aplikasi.
+Aspek pemeriksaan meliputi:
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`.
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`.
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
+5. Route dan menu administrasi P1–P13 tetap dipertahankan.
