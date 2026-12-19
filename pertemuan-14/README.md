@@ -1,1 +1,54 @@
 # pertemuan-14
+## A. Validasi Baseline P13
+
+| Komponen | Hasil Pemeriksaan | Status |
+|---|---|---|
+| Sumber artefak P13 | Menggunakan project dari hasil pengerjaan Pertemuan 13. | Sesuai |
+| Workspace dan konfigurasi | Project dijalankan menggunakan Laragon, Apache, MySQL, dan PHP 8.4. | Sesuai |
+| Struktur aplikasi dan MVC | Susunan folder controller, model, dan view masih berjalan sesuai fungsinya. | Sesuai |
+| Koneksi basis data | Aplikasi berhasil terhubung dengan database MySQL. | Sesuai |
+| Tabel dan relasi basis data | Tabel dan relasi database dari pertemuan sebelumnya masih digunakan. | Sesuai |
+| Fitur P1–P13 | Fitur-fitur dari pertemuan sebelumnya masih dipertahankan. | Sesuai |
+
+**Temuan dan perbaikan:**
+- Memeriksa kembali susunan folder dan file aplikasi.
+- Memeriksa koneksi aplikasi dengan database.
+- Memperbaiki bagian username pada header admin agar tidak muncul warning.
+- Tidak ada perubahan pada fitur utama dari pertemuan sebelumnya.
+
+**Status Baseline P13:** Siap Digunakan
+
+**Catatan:** Project P13 digunakan sebagai dasar untuk mengerjakan Pertemuan 14. Fitur-fitur sebelumnya tetap dipertahankan dan pengembangan selanjutnya dilakukan tanpa mengganggu fitur yang sudah ada.
+## B. Analisis Kebutuhan Dasbor Analitik dan Laporan Transaksi
+### B.1. Kebutuhan Dasbor
+Dasbor menyajikan enam indikator utama:
+1. Total transaksi penyewaan.
+2. Total kendaraan yang disewa.
+3. Total pembayaran terverifikasi.
+4. Total nominal pembayaran terverifikasi.
+5. Total transaksi selesai.
+6. Total denda tercatat.
+Visualisasi menggunakan **Doughnut Chart** untuk menampilkan jumlah transaksi berdasarkan status.
+### B.2. Kebutuhan Pengolahan Data
+Pengolahan data menggunakan tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda
+sesuai relasi basis data aplikasi.
+Dasar periode disesuaikan dengan jenis informasi:
+- Transaksi dan kendaraan: `t_sewa.tgl_mulai`.
+- Transaksi selesai dan denda: `t_kembali.tgl_wkt_blk`.
+- Pembayaran: `t_bayar.tgl_wkt_byr`.
+Pengolahan menggunakan JOIN, prepared statement, dan fungsi agregasi dengan memperhatikan
+kemungkinan penggandaan hasil akibat relasi antartabel.
+### B.3. Kebutuhan Laporan
+Laporan menyajikan informasi transaksi, penyewa, kendaraan, status transaksi, pembayaran, dan denda
+sesuai ketersediaan data.
+Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapitulasi harus
+konsisten dengan data sumber.
+### B.4. Pembagian Tanggung Jawab MVC
+- **Model:** mengambil dan mengolah data dasbor serta laporan.
+- **Controller:** mengendalikan akses, memvalidasi parameter, dan menyiapkan data untuk View.
+- **View:** menyajikan indikator, grafik donat, filter periode, dan laporan transaksi.
+### B.5. Catatan Analisis
+- Temuan atau keputusan khusus: Fitur dasbor analitik dan laporan transaksi akan dibuat berdasarkan data transaksi yang sudah tersedia di database.
+- Hal yang perlu diperhatikan saat implementasi: Data yang ditampilkan harus sesuai dengan data transaksi sebenarnya dan tidak mengganggu fitur yang sudah dibuat pada pertemuan sebelumnya.
+
+**Status Analisis:** Selesai
