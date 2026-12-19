@@ -166,3 +166,41 @@ Hasil implementasi meliputi:
 - Memastikan grafik mengambil data status transaksi dari controller.
 
 **Status Implementasi:** Selesai
+### F.2. Pengembangan View Laporan Transaksi
+
+View laporan transaksi dibuat pada `application/views/admin/laporan_sewa.php`.
+
+Hasil implementasi meliputi:
+1. Filter laporan berdasarkan tanggal mulai dan tanggal selesai.
+2. Informasi periode laporan.
+3. Rekapitulasi total pembayaran valid dan total denda.
+4. Tabel rincian transaksi dan identitas penyewa.
+5. Informasi periode sewa, kendaraan, dan status transaksi.
+6. Total pembayaran valid dan total denda per transaksi.
+7. Penanganan kondisi laporan tanpa data.
+
+**Catatan temuan dan perbaikan:**
+- Menyesuaikan tampilan laporan dengan template AdminLTE yang digunakan pada aplikasi.
+- Menampilkan data transaksi berdasarkan rentang tanggal yang dipilih.
+- Menambahkan informasi pembayaran valid dan denda agar admin dapat melihat ringkasan transaksi.
+- Menambahkan kondisi ketika tidak ada transaksi pada periode yang dipilih agar tabel tetap menampilkan pesan yang sesuai.
+
+**Status Implementasi:** Selesai
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario | Hasil Aktual | Status |
+| --- | ----------------------------------------------- | ------------ | ------ |
+| 1 | Menampilkan dasbor analitik | Halaman dasbor berhasil ditampilkan dengan enam indikator utama. | Sesuai |
+| 2 | Filter periode dasbor | Data dasbor berubah mengikuti tanggal mulai dan tanggal selesai yang dipilih. | Sesuai |
+| 3 | Menampilkan grafik transaksi berdasarkan status | Grafik Doughnut menampilkan jumlah transaksi berdasarkan status transaksi. | Sesuai |
+| 4 | Menampilkan halaman Laporan Sewa | Halaman laporan sewa berhasil ditampilkan. | Sesuai |
+| 5 | Filter periode laporan | Data laporan ditampilkan berdasarkan periode yang dipilih. | Sesuai |
+| 6 | Menampilkan ringkasan pembayaran dan denda | Total pembayaran valid dan total denda berhasil ditampilkan. | Sesuai |
+| 7 | Menampilkan tabel laporan transaksi | Tabel menampilkan rincian transaksi dan identitas penyewa. | Sesuai |
+| 8 | Pengujian regresi menu dan fitur P1–P13 | Menu dan fitur sebelumnya tetap dapat digunakan setelah penambahan P14. | Sesuai |
+
+**Catatan pengujian:**
+- Tanggal pengujian: 19 Desember 2026.
+- Data uji: Data transaksi, pembayaran, pengembalian, dan denda yang tersedia pada basis data aplikasi.
+- Temuan: Pemeriksaan dilakukan pada tampilan dasbor analitik dan laporan sewa.
+- Perbaikan: Menyesuaikan tampilan dan memastikan data yang ditampilkan sesuai dengan periode yang dipilih.
