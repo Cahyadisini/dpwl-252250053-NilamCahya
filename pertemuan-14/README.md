@@ -52,3 +52,18 @@ konsisten dengan data sumber.
 - Hal yang perlu diperhatikan saat implementasi: Data yang ditampilkan harus sesuai dengan data transaksi sebenarnya dan tidak mengganggu fitur yang sudah dibuat pada pertemuan sebelumnya.
 
 **Status Analisis:** Selesai
+## C. Implementasi Model Dasbor Analitik dan Laporan Transaksi
+
+### C.1. Implementasi Model Dasbor
+
+Model Dasbor dibuat pada file `application/models/Dasbor_model.php` menggunakan PHP dan MySQLi prepared statement untuk mengambil data dari database.
+
+Model ini memiliki beberapa method, yaitu:
+
+- `getRingkasan()` untuk mengambil enam informasi utama pada dasbor sesuai periode yang dipilih.
+- `getTransaksiPerStatus()` untuk menghitung jumlah transaksi berdasarkan status penyewaan.
+- `getTransaksiPerPeriode()` untuk menampilkan jumlah transaksi berdasarkan bulan.
+- `getPembayaranPerPeriode()` untuk menampilkan jumlah dan total pembayaran valid setiap bulan.
+- `getLaporanTransaksi()` untuk mengambil data laporan transaksi, jumlah kendaraan yang disewa, total pembayaran valid, dan total denda.
+
+Selain itu, terdapat method `ambilSatuBaris()` dan `ambilSemuaBaris()` yang digunakan untuk menjalankan query ke database dan mengambil hasil datanya dalam bentuk array.
