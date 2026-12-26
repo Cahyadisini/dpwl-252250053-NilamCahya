@@ -103,3 +103,55 @@ Pengolahan data laporan menerapkan:
 
 ### C.4. Kesimpulan
 Model laporan sewa dapat digunakan kembali untuk menyediakan data pada halaman laporan dan keluaran cetak. Method `getLaporanTransaksi()` telah menyediakan data transaksi, jumlah kendaraan, total pembayaran valid, dan total denda berdasarkan periode yang dipilih.
+## D. Pengembangan Controller Laporan dan Keluaran Cetak
+
+### D.1. Berkas dan Method
+
+Berkas yang dikembangkan:
+
+`application/controllers/Laporan_controller.php`
+
+Method yang digunakan:
+- `sewa()` untuk menampilkan halaman laporan.
+- `cetakSewa()` untuk menampilkan keluaran siap cetak.
+- `ambilDataLaporanSewa()` untuk menyiapkan filter, data, dan rekapitulasi.
+- `validasiTanggal()` untuk memvalidasi parameter tanggal.
+- `wajibMetode()` untuk membatasi metode HTTP.
+
+### D.2. Pengendalian Permintaan
+
+Controller menerapkan:
+- Pemeriksaan hak akses admin menggunakan `require_admin_login()`.
+- Pembatasan metode HTTP GET.
+- Validasi format dan validitas tanggal menggunakan format `YYYY-MM-DD`.
+- Pemeriksaan urutan tanggal mulai dan tanggal selesai.
+- Penanganan kesalahan pengambilan data laporan menggunakan `try-catch`.
+- Pencatatan pesan kesalahan melalui `error_log()`.
+
+### D.3. Pengolahan dan Penyajian Data
+
+Data laporan diperoleh melalui:
+
+`Dasbor_model::getLaporanTransaksi()`
+
+Rekapitulasi yang disiapkan Controller meliputi:
+- Total pembayaran sewa dari pembayaran berstatus valid.
+- Total denda dari transaksi yang memiliki data denda.
+
+Data filter, rincian transaksi, dan rekapitulasi disiapkan melalui method `ambilDataLaporanSewa()`. Data yang sama digunakan untuk halaman laporan dan keluaran cetak agar hasilnya tetap konsisten.
+
+### D.4. Hasil Pengujian
+
+- Halaman Laporan Sewa: Sudah disiapkan melalui method `sewa()`, perlu diuji melalui aplikasi.
+- Filter periode: Validasi dan pengambilan data berdasarkan periode sudah diterapkan, perlu diuji melalui aplikasi.
+- Validasi tanggal: Sudah diterapkan, perlu diuji dengan tanggal valid dan tidak valid.
+- Periode tanpa transaksi: Controller menyiapkan hasil laporan kosong, perlu diuji melalui aplikasi.
+- Pengendalian akses halaman laporan: Pemeriksaan hak akses admin sudah diterapkan, perlu diuji menggunakan akun admin dan tanpa login.
+- Kesesuaian data dan rekapitulasi: Rekapitulasi dihitung dari data laporan yang sama, perlu dicocokkan dengan data pada basis data.
+
+Temuan atau perbaikan:
+Ditemukan dua bagian kode Controller yang memiliki deklarasi class dan method yang sama. Kode tersebut digabungkan menjadi satu class `Laporan_controller`. Method `ambilDataLaporanSewa()` digunakan agar pengolahan data untuk halaman laporan dan keluaran cetak menggunakan sumber data yang sama.
+
+### D.5. Kesimpulan
+
+Controller telah disiapkan untuk mengelola permintaan laporan dan keluaran cetak dengan menggunakan sumber data serta parameter periode yang sama. Pengujian melalui aplikasi masih perlu dilakukan untuk memastikan seluruh fungsi berjalan sesuai kebutuhan P15.
