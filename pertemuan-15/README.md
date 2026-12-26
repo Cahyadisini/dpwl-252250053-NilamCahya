@@ -234,3 +234,71 @@ Temuan atau perbaikan:
 ### F.4. Kesimpulan
 
 View laporan dan keluaran cetak telah disiapkan untuk menyajikan data berdasarkan periode yang dipilih dengan menggunakan sumber data, rekapitulasi, dan rincian transaksi yang sama. Pengujian tampilan dan proses pencetakan masih perlu dilakukan untuk memastikan seluruh fungsi berjalan dengan baik.
+## G. Penguatan Arsitektur MVC
+
+### G.1. Alur Pemrosesan Aplikasi
+
+Pada aplikasi Sistem Informasi Penyewaan Kendaraan, alur pemrosesan menggunakan pola Homemade MVC. Setiap permintaan dari pengguna diproses melalui beberapa komponen sebelum menghasilkan halaman yang ditampilkan pada browser.
+
+Alur pemrosesan aplikasi adalah sebagai berikut:
+
+1. **Front Controller**
+
+   Pengguna mengakses URL melalui browser. Permintaan diterima oleh file Front Controller, yaitu `index.php`, sebagai pintu masuk utama aplikasi.
+
+2. **Router**
+
+   Front Controller meneruskan permintaan ke Router. Router membaca URL, menentukan controller dan method yang sesuai, serta memproses parameter yang diperlukan.
+
+3. **Controller**
+
+   Controller menerima permintaan dari Router. Pada P15, `Laporan_controller` menangani permintaan halaman Laporan Sewa melalui method `sewa()` dan keluaran cetak melalui method `cetakSewa()`.
+
+4. **Model**
+
+   Controller memanggil `Dasbor_model` untuk mengambil dan mengolah data laporan melalui method `getLaporanTransaksi()`.
+
+5. **Basis Data**
+
+   Model menjalankan query ke MySQL untuk mengambil data dari tabel yang diperlukan, seperti `t_sewa`, `t_penyewa`, `t_pilih`, `t_bayar`, `t_kembali`, dan `t_denda`.
+
+6. **View**
+
+   Hasil pengolahan data dikirim kembali oleh Controller ke View. View menampilkan informasi laporan kepada pengguna atau menampilkan halaman khusus yang siap dicetak.
+
+Dengan alur tersebut, proses aplikasi menjadi lebih terstruktur karena setiap komponen memiliki tugas masing-masing.
+
+### G.2. Pemisahan Tanggung Jawab
+
+Pemisahan tanggung jawab komponen Homemade MVC pada aplikasi adalah sebagai berikut:
+
+| Komponen | Tanggung Jawab |
+| --- | --- |
+| Front Controller | Menjadi pintu masuk utama untuk menerima setiap permintaan pengguna. |
+| Router | Membaca URL dan menentukan Controller serta method yang akan dijalankan. |
+| Controller | Mengatur alur permintaan, melakukan validasi, memeriksa hak akses, memanggil Model, dan menentukan View. |
+| Model | Mengelola proses pengambilan dan pengolahan data dari basis data. |
+| View | Menampilkan data yang telah disiapkan Controller kepada pengguna. |
+
+Pada P15, pemisahan tanggung jawab diterapkan dengan menggunakan `Laporan_controller` untuk mengatur proses laporan dan `Dasbor_model` untuk mengambil data transaksi. Sementara itu, View digunakan untuk menampilkan laporan dan hasil cetak tanpa menangani query basis data.
+
+### G.3. Pemetaan Homemade MVC dengan Framework Web
+
+Homemade MVC yang dikembangkan memiliki konsep yang serupa dengan framework CodeIgniter 3. Pemetaan komponennya adalah sebagai berikut:
+
+| Homemade MVC | CodeIgniter 3 | Keterangan |
+| --- | --- | --- |
+| `index.php` sebagai Front Controller | `index.php` | Menjadi pintu masuk utama aplikasi. |
+| Router buatan sendiri | URI Routing | Mengatur URL menuju Controller dan method. |
+| `Controller` | Controller | Mengatur alur proses aplikasi. |
+| `Dasbor_model.php` | Model | Mengelola pengambilan dan pengolahan data. |
+| View buatan sendiri | View | Menampilkan informasi kepada pengguna. |
+| Konfigurasi route | `application/config/routes.php` | Mengatur pemetaan URL aplikasi. |
+
+Pemetaan tersebut menunjukkan bahwa aplikasi Homemade MVC memiliki dasar konsep yang sama dengan CodeIgniter 3, meskipun cara kerja internal dan fitur yang disediakan berbeda.
+
+### G.4. Kesimpulan
+
+Pengembangan P15 membantu memperkuat pemahaman mengenai arsitektur Model-View-Controller (MVC). Setiap komponen memiliki tanggung jawab yang berbeda, mulai dari menerima permintaan, mengatur route, memproses data, berkomunikasi dengan basis data, hingga menampilkan hasil kepada pengguna.
+
+Melalui pengembangan aplikasi Homemade MVC, pemahaman mengenai alur kerja Controller, Model, dan View menjadi lebih jelas. Pemahaman tersebut dapat digunakan sebagai dasar untuk mempelajari framework web seperti CodeIgniter 3 karena konsep pemisahan tanggung jawab dan alur pemrosesan aplikasinya memiliki kesamaan.
