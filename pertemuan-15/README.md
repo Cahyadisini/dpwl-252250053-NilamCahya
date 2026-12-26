@@ -78,4 +78,28 @@ Keluaran cetak dikembangkan dengan ketentuan:
 - Mempertahankan pengendalian akses admin.
 - Tidak menambahkan fitur laporan lain di luar ruang lingkup P15.
 - Tidak mengubah struktur basis data tanpa kebutuhan yang terbukti.
+## C. Pengolahan Data Laporan untuk Keluaran Cetak
+### C.1. Model yang Digunakan
+Model pengolahan laporan menggunakan berkas:
+`application/models/Dasbor_model.php`
+Method yang digunakan:
+`getLaporanTransaksi($tanggalMulai, $tanggalSelesai)`
+Method tersebut digunakan kembali untuk memperoleh data laporan Sewa berdasarkan periode transaksi.
+### C.2. Teknik Pengolahan Data
+Pengolahan data laporan menerapkan:
+1. MySQLi untuk koneksi dan interaksi dengan basis data.
+2. Prepared statement untuk pemrosesan parameter periode.
+3. INNER JOIN untuk menghubungkan transaksi dengan data penyewa.
+4. Subquery untuk menghitung jumlah kendaraan, pembayaran valid, dan denda.
+5. COUNT() dan SUM() untuk penghitungan data.
+6. Filtering berdasarkan tanggal mulai transaksi.
+### C.3. Hasil Pemeriksaan
+- Periode yang diperiksa: Menggunakan periode tanggal mulai dan tanggal selesai yang dipilih pada halaman Laporan Sewa.
+- Kondisi data: Data diambil dari tabel transaksi, penyewaan kendaraan, pembayaran, dan denda.
+- Kesesuaian data transaksi: Data transaksi diambil dari tabel `t_sewa` dan dihubungkan dengan tabel `t_penyewa`.
+- Kesesuaian jumlah kendaraan: Jumlah kendaraan dihitung berdasarkan data pada tabel `t_pilih` untuk setiap transaksi.
+- Kesesuaian pembayaran dan denda: Pembayaran hanya menghitung data dengan status `valid` dari tabel `t_bayar`, sedangkan denda dihitung berdasarkan data pada tabel `t_denda` yang berhubungan dengan pengembalian.
+- Temuan atau perbaikan: Ditemukan method `getLaporanTransaksi()` tertulis dua kali. Salah satu method duplikat dihapus sehingga hanya terdapat satu method dengan nama tersebut.
 
+### C.4. Kesimpulan
+Model laporan sewa dapat digunakan kembali untuk menyediakan data pada halaman laporan dan keluaran cetak. Method `getLaporanTransaksi()` telah menyediakan data transaksi, jumlah kendaraan, total pembayaran valid, dan total denda berdasarkan periode yang dipilih.
