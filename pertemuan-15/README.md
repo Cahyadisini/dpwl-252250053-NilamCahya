@@ -155,3 +155,32 @@ Ditemukan dua bagian kode Controller yang memiliki deklarasi class dan method ya
 ### D.5. Kesimpulan
 
 Controller telah disiapkan untuk mengelola permintaan laporan dan keluaran cetak dengan menggunakan sumber data serta parameter periode yang sama. Pengujian melalui aplikasi masih perlu dilakukan untuk memastikan seluruh fungsi berjalan sesuai kebutuhan P15.
+### E.3. Pemeriksaan Route dan Navigasi
+
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P15 telah terintegrasi dengan struktur menu aplikasi.
+
+Aspek pemeriksaan meliputi:
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`.
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`.
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
+5. Route dan menu administrasi P1–P14 tetap dipertahankan.
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi.
+
+| No. | Aspek Pemeriksaan | Hasil Aktual | Status |
+| --- | ----------------------------------- | ------------ | ------ |
+| 1 | Pemetaan route laporan | Route laporan direncanakan diarahkan ke `Laporan_controller/sewa`. Perlu diperiksa pada `routes.php`. | Perlu Diperiksa |
+| 2 | Pemanggilan method `sewa()` | Method `sewa()` sudah tersedia pada `Laporan_controller.php` dan memanggil proses pengolahan data laporan. | Sesuai Kode |
+| 3 | Tautan menu Laporan | Tautan menu diharapkan mengarah ke `admin/laporan/sewa`. Perlu diperiksa pada sidebar. | Perlu Diperiksa |
+| 4 | Tautan menu Dasbor Analitik | Tautan menu dashboard perlu diperiksa pada sidebar. | Perlu Diperiksa |
+| 5 | Keberlanjutan route dan menu P1–P14 | Belum dilakukan pemeriksaan seluruh route dan menu sebelumnya. | Perlu Diperiksa |
+| 6 | Pengendalian akses admin | Method `sewa()` dan `cetakSewa()` menggunakan `require_admin_login()`. | Sesuai Kode |
+
+**Catatan temuan dan perbaikan:**
+- Method `sewa()` sudah tersedia pada Controller untuk menangani halaman Laporan Sewa.
+- Method `cetakSewa()` sudah disiapkan untuk menangani keluaran cetak.
+- Route `admin/laporan/sewa/cetak` perlu dipastikan sudah ditambahkan pada konfigurasi route.
+- Tautan menu Laporan dan Dasbor Analitik perlu diperiksa agar sesuai dengan route yang digunakan.
+- Route dan menu P1–P14 perlu dipastikan tetap tersedia setelah penambahan route P15.
+
+**Status Pemeriksaan E.3:** Perlu Pemeriksaan Lanjutan.
