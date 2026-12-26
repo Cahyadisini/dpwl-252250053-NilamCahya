@@ -184,3 +184,53 @@ Aspek pemeriksaan meliputi:
 - Route dan menu P1–P14 perlu dipastikan tetap tersedia setelah penambahan route P15.
 
 **Status Pemeriksaan E.3:** Perlu Pemeriksaan Lanjutan.
+## F. Pengembangan View Laporan dan Keluaran Cetak
+
+### F.1. Perubahan View Laporan
+
+Berkas yang diperbarui:
+
+`application/views/admin/laporan_sewa.php`
+
+Perubahan:
+- Menambahkan tombol Cetak Laporan.
+- Meneruskan parameter tanggal mulai dan tanggal selesai ke route cetak.
+- Membuka keluaran cetak pada tab baru.
+
+### F.2. View Keluaran Cetak
+
+Berkas baru:
+
+`application/views/admin/laporan_sewa_cetak.php`
+
+Informasi yang disajikan:
+- Judul dan periode laporan.
+- Total pembayaran sewa valid.
+- Total denda.
+- Jumlah transaksi.
+- Rincian transaksi penyewaan.
+
+Teknik pencetakan:
+- CSS `@page` digunakan untuk mengatur ukuran dan orientasi kertas.
+- CSS `@media print` digunakan untuk mengatur tampilan saat dicetak.
+- JavaScript `window.print()` digunakan untuk membuka fasilitas pencetakan browser.
+
+### F.3. Hasil Pengujian
+
+- Tombol Cetak Laporan: Belum dapat dipastikan karena View laporan belum diperiksa.
+- Penerusan parameter periode: Controller sudah menyiapkan penggunaan parameter periode yang sama, tetapi tautan cetak perlu diuji.
+- Kesesuaian rekapitulasi: Perhitungan total pembayaran dan denda sudah disiapkan pada Controller, perlu diuji dengan data aktual.
+- Kesesuaian rincian transaksi: Data diambil melalui `getLaporanTransaksi()`, perlu dicocokkan dengan data basis data.
+- Penanganan data kosong: Controller sudah menyiapkan array laporan kosong, perlu diuji melalui View.
+- Tampilan pratinjau cetak: Belum diuji.
+- Penyimpanan PDF: Belum diuji melalui fasilitas pencetakan browser.
+- Pengendalian akses route cetak: Pemeriksaan login admin sudah diterapkan pada method `cetakSewa()`, perlu diuji melalui aplikasi.
+
+Temuan atau perbaikan:
+- Controller sudah menyediakan method `cetakSewa()` untuk menampilkan keluaran cetak.
+- Pengolahan data laporan dan cetak menggunakan method `ambilDataLaporanSewa()` agar parameter periode dan rekapitulasi tetap konsisten.
+- View `laporan_sewa_cetak.php` dan tombol Cetak Laporan perlu diperiksa untuk memastikan seluruh fungsi pencetakan berjalan sesuai kebutuhan.
+
+### F.4. Kesimpulan
+
+View laporan dan keluaran cetak telah disiapkan untuk menyajikan data berdasarkan periode yang dipilih dengan menggunakan sumber data, rekapitulasi, dan rincian transaksi yang sama. Pengujian tampilan dan proses pencetakan masih perlu dilakukan untuk memastikan seluruh fungsi berjalan dengan baik.
